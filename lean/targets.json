@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081721-CCD2-MinimalBipartiteErdosGyarfasCounterexamplesTwoEdgeConnected",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a finite, nonempty, simple undirected bipartite graph $G$ a counterexample if every vertex has degree at least $3$ and $G$ has no simple cycle of length $2^k$ for any integer $k\\ge 2$.\n\nIs every counterexample that minimizes $(|V(G)|,|E(G)|)$ lexicographically among all such bipartite counterexamples 2-edge-connected?",
+          "title": "Are minimal bipartite Erdős–Gyárfás counterexamples 2-edge-connected?",
+          "value": "A proof restricts the search for minimal bipartite counterexamples to connected graphs without bridges."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限、非空、无向的简单二分图。若每个顶点的度都至少为 $3$，且 $G$ 不含任何长度为 $2^k$ 的简单圈，其中 $k$ 为整数且 $k\\ge 2$，就称 $G$ 为反例。\n\n在所有这样的二分图反例中，按字典序使 $(|V(G)|,|E(G)|)$ 最小的反例是否都 2-边连通？",
+          "title": "Erdős–Gyárfás 猜想的极小二分图反例是否都 2-边连通？",
+          "value": "肯定答案可将极小二分图反例的搜索范围缩小到无桥的连通二分图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guillaume Ducoffe",
+          "Bogdan Dumitru"
+        ],
+        "locator": "§6, p. 12, the final clause of the sentence beginning “On a different note”. Definitions in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Ducoffe and Dumitru posed the bipartite conjecture in §6. Their Theorem 2.5 gives a dichotomy for minimal bipartite counterexamples that includes a unique-bridge case. The cited TrureTuring declaration proves the full bipartite claim.",
+        "revision": "8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
+        "sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c"
+      },
+      "state": "preparing",
+      "target_digest": "8523a42f195463fdb1e799652c70d71f75deeea0b394f6f41833279218245f84"
+    }
+  }
 }
