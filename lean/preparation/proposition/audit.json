@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonempty excludes the null graph, and the degree inequality admits degree exactly three and degrees above three.",
+      "clause": "counterexample-domain-and-degree",
+      "conclusion": "This excerpt supplies the domain and minimum-degree part of the antecedent to the 2-edge-connectivity implication.",
+      "definitions": "SimpleGraph uses irreflexive symmetric adjacency. Fintype makes the vertex set finite, Nonempty makes it inhabited, and Colorable 2 expresses bipartiteness.",
+      "dependencies": "The definitions use Mathlib SimpleGraph, its finite-vertex degree function and its two-colorability predicate. Decidability instances support the finite counts.",
+      "hypotheses": "For each vertex v the inequality is 3 ≤ G.degree v. The adjacent conjunct excludes the power-of-two cycles audited in the next row.",
+      "nonvacuity": "The domain and degree conditions are jointly satisfiable, for example by the complete bipartite graph with three vertices on each side. The cycle clause separately constrains this domain.",
+      "quantifiers": "The outer theorem ranges over finite vertex types and every graph on such a type. The degree predicate then quantifies over every vertex individually.",
+      "scope_and_credit": "The undirected simple graph convention and minimum-degree threshold come from §1, p. 1. The bipartite class is selected by the authors’ final §6 clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent threshold includes k = 2. The English integer wording and the natural-number binder give the same admissible exponents at this threshold.",
+      "clause": "forbidden-power-of-two-cycles",
+      "conclusion": "For the antecedent, this excludes simple cycles of every length in the sequence four, eight, sixteen and its higher powers of two.",
+      "definitions": "Walk v v together with IsCycle encodes a simple cycle. The equality c.length = 2 ^ k compares the cycle length with the exact power of two.",
+      "dependencies": "The clause relies on Mathlib Walk and Walk.IsCycle, and on natural-number length, ordering and exponentiation.",
+      "hypotheses": "The counterexample predicate requires the negation of HasPowTwoCycle in conjunction with nonemptiness, bipartiteness and the degree condition.",
+      "nonvacuity": "Length four is realizable in simple bipartite graphs, so the prohibition can rule out graphs that satisfy the other local hypotheses.",
+      "quantifiers": "HasPowTwoCycle existentially quantifies a base vertex, a closed walk and a natural exponent at least two. Its negation excludes every such witness.",
+      "scope_and_credit": "The authors define the forbidden lengths in §1, p. 1 and list four, eight and the higher attainable powers in the search model on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge count is decisive only when vertex counts agree. Choosing H equal to G, or choosing another graph with the same two counts, is allowed.",
+      "clause": "lexicographic-minimality",
+      "conclusion": "The predicate makes G a minimizer of the ordered pair of counts in the entire bipartite counterexample class.",
+      "definitions": "The comparison is fewer vertices for G, or equal vertex counts together with at most as many edges for G. The two counts come from Fintype.card and edgeFinset.card.",
+      "dependencies": "Finite vertex cardinality and Mathlib edgeFinset count vertices and undirected edges. The disjunction implements lexicographic comparison directly.",
+      "hypotheses": "G must itself satisfy the counterexample predicate. Each candidate H for comparison must satisfy the very same predicate on its own vertex type.",
+      "nonvacuity": "If the class contains a counterexample, the two natural counts can successively attain minima. The source conjecture is conditional on the resulting predicate.",
+      "quantifiers": "The comparator quantifies every finite vertex type W and every graph H on W. The implication guards comparisons by IsBipCounterexample H.",
+      "scope_and_credit": "Section 1, p. 1 defines class-relative minimality by the ordered pair of vertex and edge counts. The final clause of §6 chooses the bipartite class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Initial connectedness follows as part of the conclusion. The statement covers every order and is compatible with tied minimal size pairs.",
+      "clause": "universal-bipartite-claim",
+      "conclusion": "The positive proposition says that every graph satisfying the antecedent is connected and that each of its single-edge deletions is connected.",
+      "definitions": "IsMinimalBipCounterexample combines the counterexample definition and the lexicographically minimal size condition. Connected and single-edge deletion express the asserted property.",
+      "dependencies": "The outer target depends on the three local definitions and Mathlib connectedness. The cited Lean theorem on the same proposition is a separate proof dependency.",
+      "hypotheses": "The antecedent includes nonemptiness, bipartiteness, minimum degree at least three, avoidance of simple power-of-two cycles and comparison against all bipartite counterexamples.",
+      "nonvacuity": "A refuting instance would require an actual minimal bipartite counterexample and a failure of connectedness or of connectivity after deleting an edge.",
+      "quantifiers": "The theorem quantifies over every finite vertex type and graph, and its implication applies individually to each graph with the minimal bipartite counterexample predicate.",
+      "scope_and_credit": "Ducoffe and Dumitru pose this clause in §6, p. 12. The same sentence separately asks about general and cubic biconnectivity. TrureTuring supplies the cited affirmative theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original connectedness conjunct is explicit even if the edge quantifier is vacuous. The nonempty minimum-degree premise ensures actual edges for this conjecture.",
+      "clause": "connectedness-after-edge-deletion",
+      "conclusion": "Both the original graph and every graph obtained by deleting one of its edges are connected. An edge whose deletion disconnects G would violate the second conjunct.",
+      "definitions": "G.deleteEdges {e} removes exactly the chosen undirected edge and keeps the original vertices. G.Connected expresses connectedness before deletion.",
+      "dependencies": "Mathlib’s edgeSet uses unordered vertex pairs and deleteEdges acts on an edge set. Connected then applies to the resulting simple graph.",
+      "hypotheses": "The chosen e is an actual edge of G. Minimal bipartite counterexample status is inherited from the outer implication.",
+      "nonvacuity": "In a graph satisfying the antecedent the degree bound gives incident edges, so the universal deletion statement can be tested on an actual edge.",
+      "quantifiers": "For each graph satisfying minimality, the second conjunct universally quantifies e subject to membership in the original graph’s edge set.",
+      "scope_and_credit": "The final §6 clause asks for edge connectivity. Corollary 2.2 covers general minimal counterexamples, and Theorem 2.5 still admits a unique bridge in its bipartite case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4acfb5149deec20e5be4a0769db35cf6c4d99da149fc27ada38830d6e6ea14c",
+  "repository": "lean4human/L4H-20261210-081721-CCD2-MinimalBipartiteErdosGyarfasCounterexamplesTwoEdgeConnected",
+  "reviewer_operation": "site-review-di58GHHU9YJuI6ic6g4r9kvGhoY3QWu8vAFB36QP9As",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the graph domain, degree threshold, forbidden cycle family, lexicographic selection and universal 2-edge-connectivity claim in its statement and assumptions. The five clause pairs account for these items and explicitly match connectedness before and after any edge deletion. Section 1 of arXiv:2609.28594v1 supplies the graph and minimality conventions, and the final clause of §6 provides the exact class and conclusion. The adjacent biconnectivity questions each have a different conclusion.",
+  "source_digest": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a finite, nonempty, simple undirected bipartite graph $G$ a counterexample if every vertex has degree at least $3$",
+      "id": "counterexample-domain-and-degree",
+      "lean_fragment": "private def IsBipCounterexample {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  Nonempty V ∧ G.Colorable 2 ∧ (∀ v, 3 ≤ G.degree v) ∧ ¬ HasPowTwoCycle G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $G$ has no simple cycle of length $2^k$ for any integer $k\\ge 2$.",
+      "id": "forbidden-power-of-two-cycles",
+      "lean_fragment": "private def HasPowTwoCycle {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ v, ∃ c : G.Walk v v, c.IsCycle ∧ ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k\n\n/-- A nonempty finite bipartite graph of minimum degree at least three with no\ncycle whose length is a power of two. -/\nprivate def IsBipCounterexample {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  Nonempty V ∧ G.Colorable 2 ∧ (∀ v, 3 ≤ G.degree v) ∧ ¬ HasPowTwoCycle G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Minimize the vertex count first and then the edge count among graphs with that vertex count.",
+      "id": "lexicographic-minimality",
+      "lean_fragment": "private def IsMinimalBipCounterexample {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  IsBipCounterexample G ∧\n    ∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n      [DecidableRel H.Adj], IsBipCounterexample H →\n        (Fintype.card V < Fintype.card W ∨\n          (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every counterexample that minimizes $(|V(G)|,|E(G)|)$ lexicographically among all such bipartite counterexamples 2-edge-connected?",
+      "id": "universal-bipartite-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj], IsMinimalBipCounterexample G →\n      G.Connected ∧ ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here 2-edge-connected means that $G$ is connected and $G-e$ is connected for every $e\\in E(G)$.",
+      "id": "connectedness-after-edge-deletion",
+      "lean_fragment": "G.Connected ∧ ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).Connected",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal structural assertion for finite bipartite counterexamples, retaining vertex count as the first minimization criterion and edge count as the second.",
+      "credit": "Guillaume Ducoffe and Bogdan Dumitru pose the bipartite 2-edge-connectivity conjecture in §6 of arXiv:2609.28594v1. Their Theorem 2.5 gives a dichotomy including a unique bridge. The cited TrureTuring theorem proves the complete bipartite assertion.",
+      "motivation": "Bridges constrain the structure of potential counterexamples. Proving this property narrows the search for smallest bipartite Erdős–Gyárfás counterexamples to connected graphs without bridges.",
+      "statement": "Call a finite, nonempty, simple undirected bipartite graph $G$ a counterexample if every vertex has degree at least $3$ and $G$ has no simple cycle of length $2^k$ for any integer $k\\ge 2$.\n\nIs every counterexample that minimizes $(|V(G)|,|E(G)|)$ lexicographically among all such bipartite counterexamples 2-edge-connected?",
+      "title": "Are minimal bipartite Erdős–Gyárfás counterexamples 2-edge-connected?"
+    },
+    "zh": {
+      "contribution": "Lean 将这条结构猜想写成全称命题，覆盖所有有限的极小二分图反例，并保留先最小化顶点数、再最小化边数的顺序。",
+      "credit": "Guillaume Ducoffe 与 Bogdan Dumitru 在 arXiv:2609.28594v1 第 6 节提出二分图反例的 2-边连通性猜想。论文定理 2.5 给出包含唯一桥情形的二择一结论。所引 TrureTuring 定理证明了完整的二分图命题。",
+      "motivation": "桥会限制潜在反例的结构。证明这条猜想后，可以只在无桥的连通二分图中搜索按顶点数和边数排序的最小反例。",
+      "statement": "设 $G$ 是有限、非空、无向的简单二分图。若每个顶点的度都至少为 $3$，且 $G$ 不含任何长度为 $2^k$ 的简单圈，其中 $k$ 为整数且 $k\\ge 2$，就称 $G$ 为反例。\n\n在所有这样的二分图反例中，按字典序使 $(|V(G)|,|E(G)|)$ 最小的反例是否都 2-边连通？",
+      "title": "Erdős–Gyárfás 猜想的极小二分图反例是否都 2-边连通？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081721-CCD2-MinimalBipartiteErdosGyarfasCounterexamplesTwoEdgeConnected",
+  "review_scope": {
+    "boundary_cases": "Nonempty rules out the null graph, whose degree condition is vacuous. Simple cycles have length at least three, so four is the first admissible power of two. Equal vertex counts trigger the edge comparison, and ties in both coordinates are allowed.",
+    "correspondence": {
+      "conclusion": "Each graph satisfying the antecedent is connected and remains connected after deletion of each of its edges, with the same vertex set.",
+      "correspondence": "The Lean helpers encode the forbidden cycle, the bipartite counterexample and the lexicographic predicate. The target universally quantifies the graph, takes minimality as its antecedent, and asserts Connected together with Connected after deletion of every edge.",
+      "definitions": "The graph is finite, nonempty, simple, undirected and properly two-colorable. Minimality orders the pair of vertex and edge counts lexicographically. Two-edge-connectivity requires connectedness before and after deletion of every single edge.",
+      "hypotheses": "Every vertex has degree at least three, there is no simple cycle of length 2 to an integer exponent at least two, and every finite bipartite competitor satisfying these conditions has a lexicographically no smaller size pair.",
+      "reviewer": "site-review-di58GHHU9YJuI6ic6g4r9kvGhoY3QWu8vAFB36QP9As",
+      "scope": "The target records the positive direction of the final bipartite clause. The neighboring general and cubic biconnectivity clauses have separate comparison classes or vertex-deletion conclusions. Theorem 2.5 gives a partial dichotomy in the bipartite class.",
+      "source_statement": "The final clause of the sentence beginning “On a different note” in §6, p. 12 of arXiv:2609.28594v1 conjectures 2-edge-connectivity for every minimal bipartite counterexample. Section 1, p. 1 supplies the definition within a graph class."
+    },
+    "dependencies": "Mathlib supplies simple graphs, walks and cycle predicates, coloring, degree and finite edge sets, and connectedness and edge deletion. The frozen target imports Mathlib. The pinned TrureTuring result is used in the separately staged proof citation.",
+    "domains": "The compared graphs range over finite vertex types and simple undirected adjacency relations. The finite and decidable instances support the vertex, degree and edge counts. Any finite graph can be represented on a finite vertex type and equipped with these instances.",
+    "nonvacuity": "The assertion is conditional on minimal bipartite counterexamples. If at least one exists, one can minimize its vertex count and then its edge count in the natural numbers. The paper’s finite searches bound the relevant orders and supply no existence premise for the implication.",
+    "preparer": "site-publication-8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
+    "reviewer": "site-review-di58GHHU9YJuI6ic6g4r9kvGhoY3QWu8vAFB36QP9As",
+    "source_sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c",
+    "target_digest": "8523a42f195463fdb1e799652c70d71f75deeea0b394f6f41833279218245f84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guillaume Ducoffe",
+      "Bogdan Dumitru"
+    ],
+    "locator": "§6, p. 12, the final clause of the sentence beginning “On a different note”. Definitions in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Ducoffe and Dumitru posed the bipartite conjecture in §6. Their Theorem 2.5 gives a dichotomy for minimal bipartite counterexamples that includes a unique-bridge case. The cited TrureTuring declaration proves the full bipartite claim.",
+    "revision": "8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
+    "sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c"
+  },
+  "source_digest": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c",
+  "sources": {
+    "README.md": {
+      "sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The definitions follow TrureTuring at 1161e97e2525bf5f234321685d4420c8c52f30a4.\nopen SimpleGraph\n\nprivate def HasPowTwoCycle {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ v, ∃ c : G.Walk v v, c.IsCycle ∧ ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k\n\n/-- A nonempty finite bipartite graph of minimum degree at least three with no\ncycle whose length is a power of two. -/\nprivate def IsBipCounterexample {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  Nonempty V ∧ G.Colorable 2 ∧ (∀ v, 3 ≤ G.degree v) ∧ ¬ HasPowTwoCycle G\n\n/-- Minimality in the lexicographic order of the vertex and edge counts,\namong counterexamples on all finite vertex types. -/\nprivate def IsMinimalBipCounterexample {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  IsBipCounterexample G ∧\n    ∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n      [DecidableRel H.Adj], IsBipCounterexample H →\n        (Fintype.card V < Fintype.card W ∨\n          (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))\n\n/-- The bipartite two-edge-connectivity assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj], IsMinimalBipCounterexample G →\n      G.Connected ∧ ∀ e ∈ G.edgeSet, (G.deleteEdges {e}).Connected\n",
+    "state": "preparing",
+    "target_digest": "8523a42f195463fdb1e799652c70d71f75deeea0b394f6f41833279218245f84"
+  },
+  "target_id": "proposition"
+}
