@@ -24,6 +24,30 @@
           "value": "肯定答案可将极小二分图反例的搜索范围缩小到无桥的连通二分图。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonempty rules out the null graph, whose degree condition is vacuous. Simple cycles have length at least three, so four is the first admissible power of two. Equal vertex counts trigger the edge comparison, and ties in both coordinates are allowed.",
+        "correspondence": {
+          "conclusion": "Each graph satisfying the antecedent is connected and remains connected after deletion of each of its edges, with the same vertex set.",
+          "correspondence": "The Lean helpers encode the forbidden cycle, the bipartite counterexample and the lexicographic predicate. The target universally quantifies the graph, takes minimality as its antecedent, and asserts Connected together with Connected after deletion of every edge.",
+          "definitions": "The graph is finite, nonempty, simple, undirected and properly two-colorable. Minimality orders the pair of vertex and edge counts lexicographically. Two-edge-connectivity requires connectedness before and after deletion of every single edge.",
+          "hypotheses": "Every vertex has degree at least three, there is no simple cycle of length 2 to an integer exponent at least two, and every finite bipartite competitor satisfying these conditions has a lexicographically no smaller size pair.",
+          "reviewer": "site-review-di58GHHU9YJuI6ic6g4r9kvGhoY3QWu8vAFB36QP9As",
+          "scope": "The target records the positive direction of the final bipartite clause. The neighboring general and cubic biconnectivity clauses have separate comparison classes or vertex-deletion conclusions. Theorem 2.5 gives a partial dichotomy in the bipartite class.",
+          "source_statement": "The final clause of the sentence beginning “On a different note” in §6, p. 12 of arXiv:2609.28594v1 conjectures 2-edge-connectivity for every minimal bipartite counterexample. Section 1, p. 1 supplies the definition within a graph class."
+        },
+        "dependencies": "Mathlib supplies simple graphs, walks and cycle predicates, coloring, degree and finite edge sets, and connectedness and edge deletion. The frozen target imports Mathlib. The pinned TrureTuring result is used in the separately staged proof citation.",
+        "domains": "The compared graphs range over finite vertex types and simple undirected adjacency relations. The finite and decidable instances support the vertex, degree and edge counts. Any finite graph can be represented on a finite vertex type and equipped with these instances.",
+        "evidence": {
+          "audit_sha256": "60e4d83ff30bc159daf88cc38d36cb003ec2297da31fc6024f8b985834a7c535",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4acfb5149deec20e5be4a0769db35cf6c4d99da149fc27ada38830d6e6ea14c"
+        },
+        "nonvacuity": "The assertion is conditional on minimal bipartite counterexamples. If at least one exists, one can minimize its vertex count and then its edge count in the natural numbers. The paper’s finite searches bound the relevant orders and supply no existence premise for the implication.",
+        "preparer": "site-publication-8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
+        "reviewer": "site-review-di58GHHU9YJuI6ic6g4r9kvGhoY3QWu8vAFB36QP9As",
+        "source_sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c",
+        "target_digest": "8523a42f195463fdb1e799652c70d71f75deeea0b394f6f41833279218245f84"
+      },
       "source": {
         "authors": [
           "Guillaume Ducoffe",
@@ -35,7 +59,7 @@
         "revision": "8e7f7fcd0ce8ce3db605ce6aa4326f0a0bfa3fe4",
         "sha256": "e26d498abb850965edba0998f47755bdecfec5628bd300638de03f12f08f837c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8523a42f195463fdb1e799652c70d71f75deeea0b394f6f41833279218245f84"
     }
   }
